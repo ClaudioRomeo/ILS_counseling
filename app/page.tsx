@@ -145,10 +145,9 @@ export default function Home() {
     <div className="page">
       <div className="panel">
         <div className="header">
-          <h1 className="title">Il Sepolcro Vuoto · Conversazione</h1>
+          <h1 className="title">Il sepolcro vuoto · Accompagnamento</h1>
           <p className="subtitle">
-            Uno spazio di ascolto e chiarificazione spirituale. Non è terapia, ma un momento di
-            auto-riflessione guidata per attraversare le difficoltà temporanee.
+            Una aiuto per portare alla luce le tue realtà interiori e delineare come fare ciò che è importante per te.
           </p>
         </div>
 
