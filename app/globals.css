@@ -1,0 +1,312 @@
+:root {
+  --bg: #0e0f10;
+  --bg-soft: #141618;
+  --panel: rgba(30, 32, 34, 0.7);
+  --stone: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.2);
+  --border-strong: rgba(255, 255, 255, 0.35);
+  --text: #e9ecf2;
+  --muted: #c3c8d4;
+  --accent: #e35b5b;
+  --bot-bubble: #f9f4ec;
+  --user-bubble: #dfe4ea;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  --marble: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(230, 230, 230, 0.2) 25%,
+      rgba(255, 255, 255, 0.1) 50%,
+      rgba(220, 220, 220, 0.18) 75%,
+      rgba(245, 245, 245, 0.16) 100%
+    ),
+    radial-gradient(circle at 20% 20%, rgba(0, 0, 0, 0.15), transparent 35%),
+    radial-gradient(circle at 80% 0%, rgba(0, 0, 0, 0.25), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(0, 0, 0, 0.2), transparent 35%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.08), transparent 35%),
+    radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.06), transparent 40%),
+    radial-gradient(circle at 60% 80%, rgba(255, 255, 255, 0.05), transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  background-attachment: fixed;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.04), transparent 30%),
+    radial-gradient(circle at 85% 70%, rgba(255, 255, 255, 0.05), transparent 25%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 18px 120px;
+  isolation: isolate;
+}
+
+.panel {
+  width: min(1100px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--marble);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.header {
+  padding: 28px 32px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.title {
+  font-family: var(--font-display), serif;
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: 0.02em;
+  margin: 0 0 6px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.chat {
+  padding: 24px 32px 32px;
+  max-height: 70vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-behavior: smooth;
+}
+
+.message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.message-row.user {
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-strong);
+  background: #f5f5f5;
+  flex-shrink: 0;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bubble {
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  max-width: min(80ch, 100%);
+  position: relative;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.bubble.bot {
+  background: var(--bot-bubble);
+  color: #1b1e21;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.bubble.bot::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 10px;
+  width: 4px;
+  height: calc(100% - 20px);
+  background: linear-gradient(var(--accent), rgba(227, 91, 91, 0.4));
+  border-radius: 12px;
+}
+
+.bubble.user {
+  background: var(--user-bubble);
+  color: #1a1d20;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.bubble p {
+  margin: 0 0 8px 0;
+  line-height: 1.6;
+}
+
+.bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.input-area {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+.input-shell {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 15px;
+  resize: none;
+  outline: none;
+  line-height: 1.5;
+  font-family: inherit;
+}
+
+.send {
+  background: linear-gradient(135deg, #f1ede4, #d7d1c4);
+  color: #1f2124;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.1s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.send:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.send:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+}
+
+.status {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-marble {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  background: var(--marble);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.error {
+  color: #ff9b9b;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+@media (max-width: 720px) {
+  .panel {
+    border-radius: 16px;
+  }
+
+  .panel::after {
+    border-radius: 14px;
+  }
+
+  .header {
+    padding: 20px 18px 12px;
+  }
+
+  .chat {
+    padding: 18px 18px 24px;
+    max-height: calc(100vh - 240px);
+  }
+
+  .bubble {
+    max-width: 100%;
+  }
+
+  .input-area {
+    padding: 16px;
+  }
+
+  .input-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .send {
+    width: 100%;
+  }
+
+  .page {
+    padding: 16px 10px 140px;
+  }
+}
