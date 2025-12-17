@@ -19,7 +19,7 @@ const STORAGE_KEY = "isv-chat-conversation";
 const introMessage: ChatMessage = {
   role: "assistant",
   content:
-    "Benvenuto, sono qui per accompagnarti. Qual è la situazione impegnativa che stai vivendo in questo momento?"
+    "Benvenuto! Sono qui per accompagnarti. \Qual è la situazione impegnativa che stai vivendo in questo momento?"
 };
 
 function loadConversation(): StoredConversation {

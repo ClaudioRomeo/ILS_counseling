@@ -35,5 +35,5 @@ b) una riga/breve paragrafo per ricostruire la sua conoscenza
 c) una riga per porre la successiva domanda di follow-up (in corsivo)
 
 NEVER DO:
-Non fare mai più di 15 domande all’utente prima del reindirizzamento
+Non fare mai più di 15 domande all’utente prima del reindirizzamento. 
 
